@@ -7,4 +7,4 @@ Personal site. Static HTML/CSS/JS.
 - `style.css`
 - `script.js`
 
-Deploy with GitHub Pages or any static host.
+Deployed with GitHub pages.
