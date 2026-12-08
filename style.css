@@ -1,0 +1,136 @@
+:root{
+  --ink:#1f2033; --muted:#5a5c73; --accent:#353a5c; --line:rgba(53,58,92,.16);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0; color:var(--ink); background:#e8e5ee;
+  font:17px/1.7 var(--sans);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+/* Notebook-grid backdrop: gives the glass something to bend */
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1;
+  background:
+    linear-gradient(rgba(53,58,92,.09) 1px,transparent 1px) 0 0/30px 30px,
+    linear-gradient(90deg,rgba(53,58,92,.09) 1px,transparent 1px) 0 0/30px 30px,
+    radial-gradient(60% 50% at 12% 8%,#f6dcd2 0%,transparent 70%),
+    radial-gradient(55% 45% at 92% 40%,#cfd8f2 0%,transparent 70%),
+    radial-gradient(60% 50% at 30% 100%,#d6e6dc 0%,transparent 70%),
+    #e8e5ee;
+}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;padding:8px 12px;background:#fff;border-radius:10px}
+.skip:focus{left:8px;z-index:20}
+
+/* ---------- Liquid glass ---------- */
+.glass{
+  position:relative;
+  background:linear-gradient(145deg,rgba(255,255,255,.55),rgba(255,255,255,.16) 60%,rgba(255,255,255,.32));
+  -webkit-backdrop-filter:blur(8px) saturate(170%);
+  backdrop-filter:blur(8px) saturate(170%);
+  border:1px solid rgba(255,255,255,.65);
+  border-radius:26px;
+  box-shadow:
+    0 14px 32px rgba(40,42,80,.14),
+    0 2px 6px rgba(40,42,80,.08),
+    inset 0 2px 1px rgba(255,255,255,.95),
+    inset 0 -2px 2px rgba(255,255,255,.35),
+    inset 2px 0 2px rgba(255,255,255,.4),
+    inset -2px 0 2px rgba(255,255,255,.25);
+}
+/* soft specular sheen across the top edge */
+.glass::after{
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(170deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 38%);
+  mix-blend-mode:soft-light;
+}
+/* Chromium only: real refraction of whatever is behind the glass */
+.lg .glass{
+  -webkit-backdrop-filter:url(#lg-refract) blur(3px) saturate(170%);
+  backdrop-filter:url(#lg-refract) blur(3px) saturate(170%);
+}
+
+/* ---------- Header (fades with scroll, see script.js) ---------- */
+#site-header{
+  --hide:0;
+  position:fixed; z-index:10;
+  top:calc(env(safe-area-inset-top,0px) + 12px); left:50%;
+  width:min(700px,calc(100% - 24px));
+  display:flex; flex-wrap:wrap; gap:4px 20px; justify-content:space-between; align-items:center;
+  padding:10px 22px; border-radius:999px;
+  opacity:calc(1 - var(--hide));
+  transform:translate(-50%,calc(var(--hide) * -28px));
+}
+#site-header.gone{pointer-events:none;visibility:hidden}
+.brand{font:700 1.05rem var(--serif);color:var(--ink);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:2px 16px}
+nav a{color:var(--muted);text-decoration:none;font-size:.93rem}
+nav a:hover{color:var(--ink)}
+
+/* ---------- Layout ---------- */
+main{max-width:760px;margin:0 auto;padding:110px 18px 0}
+.hero{padding:clamp(28px,6vw,52px);margin-bottom:56px;border-radius:34px}
+.kicker{margin:0 0 10px;color:var(--muted);font-size:.95rem}
+h1{font:700 clamp(2.6rem,11vw,4.6rem)/1 var(--serif);margin:0 0 14px;letter-spacing:-.02em}
+.lead{font-size:1.2rem;max-width:30ch;margin:0 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 24px;border-radius:999px;text-decoration:none;font-weight:600;color:var(--ink);
+  background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 6px 14px rgba(40,42,80,.12),inset 0 1px 0 #fff}
+.btn.primary{background:var(--accent);color:#fff;border-color:rgba(255,255,255,.35)}
+.btn:hover{transform:translateY(-1px)}
+
+.row{display:grid;gap:10px 32px;padding:0 0 48px}
+@media (min-width:660px){.row{grid-template-columns:170px 1fr}}
+h2{font:700 1.3rem var(--serif);margin:2px 0 0}
+.body p{margin:0 0 12px;max-width:60ch}
+.body p:last-child{margin:0}
+
+/* Education path */
+.path{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--line)}
+.path li{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:0 0 18px}
+.path li:last-child{padding-bottom:0}
+.path li::before{content:"";position:absolute;left:-29px;top:.6em;width:12px;height:12px;border-radius:50%;background:#e8e5ee;border:2px solid var(--accent)}
+.path .now::before{background:var(--accent)}
+.when{width:54px;color:var(--muted);font-size:.9rem}
+.path span:last-child:not(.when){color:var(--muted)}
+
+/* Skills */
+.chips,.links,.books{list-style:none;margin:0;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips li{padding:3px 14px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);font-size:.95rem}
+
+/* Books */
+.books{display:grid;gap:12px}
+.book{padding:16px 20px;border-radius:20px;border:1px solid rgba(255,255,255,.85);background:linear-gradient(145deg,rgba(255,255,255,.7),rgba(255,255,255,.3));box-shadow:0 8px 18px rgba(40,42,80,.1),inset 0 1px 0 #fff}
+.book strong{display:block;font:700 1.08rem var(--serif)}
+.book span{color:var(--muted);font-size:.95rem}
+
+.goal{font:italic 1.35rem/1.4 var(--serif);max-width:24ch}
+
+/* Links */
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{display:block;padding:9px 20px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600}
+.links a:hover{transform:translateY(-1px)}
+
+footer{max-width:760px;margin:0 auto;padding:12px 18px 90px;color:var(--muted);font-size:.9rem}
+
+/* ---------- Scroll to top (bottom-left) ---------- */
+#to-top{
+  position:fixed; z-index:10;
+  left:calc(env(safe-area-inset-left,0px) + 16px);
+  bottom:calc(env(safe-area-inset-bottom,0px) + 18px);
+  width:52px; height:52px; padding:0; border-radius:50%;
+  display:grid; place-items:center; color:var(--ink); cursor:pointer;
+  opacity:0; transform:translateY(12px); pointer-events:none; visibility:hidden;
+  transition:opacity .3s,transform .3s,visibility .3s;
+}
+#to-top.show{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+#to-top:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){#to-top{transition:none}}
